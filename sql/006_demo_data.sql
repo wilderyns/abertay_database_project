@@ -27,6 +27,15 @@ FROM
     dependants) OR EXISTS (
 SELECT
 FROM
+    locations) OR EXISTS (
+SELECT
+FROM
+    projects) OR EXISTS (
+SELECT
+FROM
+    project_assignment) OR EXISTS (
+SELECT
+FROM
     employees
 WHERE
     supervisor_id IS NOT NULL) THEN
