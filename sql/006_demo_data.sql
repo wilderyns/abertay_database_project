@@ -1,0 +1,40 @@
+\set ON_ERROR_STOP on
+\echo Populating demo data
+SET LOCAL search_path = public;
+
+-- Check the database is empty before running this to prevent repopulation.
+DO $$
+BEGIN
+    IF (
+        SELECT
+            COUNT(*)
+        FROM
+            departments) <> 5 OR NOT EXISTS (
+    SELECT
+    FROM
+        employees) OR EXISTS (
+SELECT
+FROM
+    department_assignment) OR EXISTS (
+SELECT
+FROM
+    department_manager) OR EXISTS (
+SELECT
+FROM
+    dependants) OR EXISTS (
+SELECT
+FROM
+    employees
+WHERE
+    supervisor_id IS NOT NULL) THEN
+        RAISE EXCEPTION 'Demo data only works on a freshly seeded database. Drop everything and try again.';
+    END IF;
+END;
+$$;
+
+-- Organisation
+\ir demo/department_assignments.sql
+\ir demo/department_managers.sql
+\ir demo/employee_supervisors.sql
+\ir demo/employee_dependants.sql
+\echo Demo data populated successfully

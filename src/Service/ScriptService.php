@@ -47,6 +47,13 @@ final class ScriptService
             'description' => 'Create or replace database views.',
             'destructive' => false,
         ],
+        'demo_data' => [
+            'name' => 'Import demo data',
+            'file' => '006_demo_data.sql',
+            'description' =>
+                'Runs all the scripts in demo to populate the database with department assignments, managers, orders, and everything else.',
+            'destructive' => false,
+        ],
         'test' => [
             'name' => 'Test database',
             'file' => 'helpers/test.sql',
@@ -55,7 +62,7 @@ final class ScriptService
         ],
         'employee_tests' => [
             'name' => 'Test Employee Queries',
-            'file' => '006_employee_tests.sql',
+            'file' => '007_employee_tests.sql',
             'description' => 'Run a series of tests relating to employee creation/modification/deletion.',
             'destructive' => false,
         ],
