@@ -4,9 +4,7 @@
 
 {% block body %}
 
-    <h1 class="title is-4">
-        {{ editing ? customer.first_name ~ ' ' ~ customer.last_name : 'Add customer' }}
-    </h1>
+    <h1 class="title is-4">{{ editing ? customer.first_name ~ ' ' ~ customer.last_name : 'Add customer' }}</h1>
 
     {% if salespeople is empty %}
         <div class="notification is-warning is-light">
@@ -23,7 +21,7 @@
     <div style="max-width: 32rem">
 
         {{ form_start(form) }}
-        {{ form_errors(form) }}
+            {{ form_errors(form) }}
 
             {{ form_row(form.first_name) }}
             {{ form_row(form.last_name) }}
@@ -40,5 +38,13 @@
         {{ form_end(form) }}
 
     </div>
+    {% if editing %}
+        {% include 'components/delete.html.twig' with {
+            entity: 'customer',
+            id: customer.customer_id,
+            version: customer.version,
+            route: 'app_customer_delete'
+        } only %}
+    {% endif %}
 
 {% endblock %}

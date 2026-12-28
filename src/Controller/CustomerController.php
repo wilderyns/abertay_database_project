@@ -124,4 +124,38 @@ final class CustomerController extends AbstractController
             'requiresReassignment' => $requiresReassignment,
         ]);
     }
+
+    /**
+     * Delete a customer.
+     */
+    #[Route('/{id}/delete', name: 'app_customer_delete', requirements: ['id' => Requirement::UUID], methods: ['POST'])]
+    public function delete(string $id, Request $request): Response
+    {
+        if (!$this->isCsrfTokenValid('delete_customer_' . $id, $request->request->getString('_token'))) {
+            throw $this->createAccessDeniedException('Invalid CSRF token.');
+        }
+
+        try {
+            $this->sql->action('delete_customer', [
+                'customer_id' => $id,
+                'version' => $request->request->getString('version'),
+            ]);
+
+            $this->addFlash('success', 'Customer deleted successfully.');
+
+            return $this->redirectToRoute('app_customers');
+        } catch (DriverException $e) {
+            $message = 'Unable to delete customer.';
+
+            if ($e->getSQLState() === 'P0001' && preg_match('/ERROR:\s+([^\r\n]+)/', $e->getMessage(), $matches)) {
+                $message = $matches[1];
+            }
+
+            $this->addFlash('error', $message);
+
+            return $this->redirectToRoute('app_customer_edit', [
+                'id' => $id,
+            ]);
+        }
+    }
 }
