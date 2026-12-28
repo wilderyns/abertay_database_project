@@ -10,18 +10,23 @@ FROM
 WHERE
     a.end_date IS NULL;
 
--- Appoint current and previous managers.
+-- Generate random management appointment dates.
+WITH appointments AS (
+    SELECT
+        *,
+        CURRENT_DATE - SUM(90 + FLOOR(RANDOM() * 820)::INT) OVER (PARTITION BY department_id ORDER BY position_no)::INT AS appointed
+    FROM
+        demo_staff
+    WHERE
+        position_no <= 4)
 INSERT INTO department_manager (department_id, employee_id, start_date, end_date)
 SELECT
     department_id,
     employee_id,
-    CURRENT_DATE - (position_no::INT - 1) * 365,
-    CASE WHEN position_no > 1 THEN
-        CURRENT_DATE - (position_no::INT - 2) * 365 - 1
-    END
+    appointed,
+    LAG(appointed) OVER (PARTITION BY department_id ORDER BY position_no) - 1
 FROM
-    demo_staff
+    appointments
 WHERE
-    position_no <= 4
-    AND start_date <= CURRENT_DATE - (position_no::INT - 1) * 365;
+    start_date <= appointed;
 

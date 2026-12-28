@@ -2,6 +2,9 @@
 \echo Populating demo data
 SET LOCAL search_path = public;
 
+SELECT
+    SETSEED(0.728);
+
 -- Check the database is empty before running this to prevent repopulation.
 DO $$
 BEGIN
