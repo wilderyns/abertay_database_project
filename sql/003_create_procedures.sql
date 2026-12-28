@@ -17,4 +17,5 @@
 \ir procedures/delete_customer.sql
 \ir procedures/delete_product.sql
 \ir procedures/delete_warehouse.sql
+\ir procedures/delete_order.sql
 \echo Procedures created successfully

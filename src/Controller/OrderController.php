@@ -125,4 +125,36 @@ final class OrderController extends AbstractController
             'items' => $items,
         ]);
     }
+
+    /**
+     * Delete an order and its associated products.
+     */
+    #[Route('/{id}/delete', name: 'app_order_delete', requirements: ['id' => Requirement::UUID], methods: ['POST'])]
+    public function delete(string $id, Request $request): Response
+    {
+        if (!$this->isCsrfTokenValid('delete_order_' . $id, $request->request->getString('_token'))) {
+            throw $this->createAccessDeniedException('Invalid CSRF token.');
+        }
+
+        try {
+            $this->sql->action('delete_order', [
+                'order_id' => $id,
+                'version' => $request->request->getString('version'),
+            ]);
+
+            $this->addFlash('success', 'Order deleted successfully.');
+
+            return $this->redirectToRoute('app_orders');
+        } catch (DriverException $e) {
+            $message = 'Unable to delete order.';
+
+            if ($e->getSQLState() === 'P0001' && preg_match('/ERROR:\s+([^\r\n]+)/', $e->getMessage(), $matches)) {
+                $message = $matches[1];
+            }
+
+            $this->addFlash('error', $message);
+
+            return $this->redirectToRoute('app_orders');
+        }
+    }
 }

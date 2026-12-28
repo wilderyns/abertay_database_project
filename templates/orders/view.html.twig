@@ -55,7 +55,15 @@
         rows: items
     } only %}
 
+    {{ include('components/delete.html.twig', {
+        entity: 'order',
+        id: order.order_id,
+        version: order.version,
+        route: 'app_order_delete',
+    }, with_context: false) }}
+
     <div class="buttons mt-5">
         <a class="button" href="{{ path('app_orders') }}">Back to orders</a>
     </div>
+
 {% endblock %}
