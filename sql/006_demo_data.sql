@@ -40,4 +40,7 @@ $$;
 \ir demo/department_managers.sql
 \ir demo/employee_supervisors.sql
 \ir demo/employee_dependants.sql
+\ir demo/locations.sql
+\ir demo/projects.sql
+\ir demo/project_assignments.sql
 \echo Demo data populated successfully
