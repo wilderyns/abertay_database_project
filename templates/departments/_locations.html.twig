@@ -9,13 +9,11 @@
         <div class="column">
 
             {{ form_start(location.form) }}
-            {{ form_errors(location.form) }}
+                {{ form_errors(location.form) }}
 
                 <div class="columns is-vcentered">
 
-                    <div class="column">
-                        {{ form_row(location.form.name) }}
-                    </div>
+                    <div class="column">{{ form_row(location.form.name) }}</div>
 
                     <div class="column is-2">
                         <label class="label">Projects</label>
@@ -34,19 +32,18 @@
 
         <div class="column is-narrow">
 
-            <form method="post" action="{{ path('app_location_delete', {
+            <form method="post"
+                  action="{{ path('app_location_delete', {
                 id: department.department_id,
                 locationId: locationId
             }) }}">
 
-                <input type="hidden" name="_token"
-                       value="{{ csrf_token('delete_location_' ~ locationId) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete_location_' ~ locationId) }}">
 
-                <button class="button is-danger is-light mt-5" type="submit"
+                <button class="button is-danger is-light mt-5"
+                        type="submit"
                         onclick="return confirm('Remove this location?')"
-                        {% if location.project_count > 0 %}disabled{% endif %}>
-                    Remove
-                </button>
+                        {% if location.project_count > 0 %}disabled{% endif %}>Remove</button>
             </form>
 
         </div>
@@ -62,13 +59,11 @@
 <h3 class="title is-6 mt-5">Add location</h3>
 
 {{ form_start(newLocationForm) }}
-{{ form_errors(newLocationForm) }}
+    {{ form_errors(newLocationForm) }}
 
     <div class="columns is-vcentered">
 
-        <div class="column is-6">
-            {{ form_row(newLocationForm.name) }}
-        </div>
+        <div class="column is-6">{{ form_row(newLocationForm.name) }}</div>
 
         <div class="column is-narrow">
             <button class="button is-dark mt-5" type="submit">Add location</button>

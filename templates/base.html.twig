@@ -20,9 +20,7 @@
                     <h1 class="title is-5">Company Database</h1>
 
                     <nav class="menu">
-                        <p class="menu-label">
-                            Company
-                        </p>
+                        <p class="menu-label">Company</p>
 
                         <ul class="menu-list">
                             <li><a href="{{ path('app_employees') }}">Employees</a></li>
@@ -35,9 +33,7 @@
                             <li><a href="{{ path('app_orders') }}">Orders</a></li>
                         </ul>
 
-                        <p class="menu-label">
-                            System
-                        </p>
+                        <p class="menu-label">System</p>
 
                         <ul class="menu-list">
                             <li><a href="{{ path('app_health') }}">Database health</a></li>
@@ -49,9 +45,7 @@
                 <main class="column">
                     {% include 'components/notifications.html.twig' %}
 
-                    {% block body %}
-
-                    {% endblock %}
+                    {% block body %}{% endblock %}
                 </main>
             </div>
         </section>

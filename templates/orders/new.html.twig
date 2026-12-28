@@ -13,56 +13,50 @@
         </div>
     {% else %}
         {{ form_start(form) }}
-        {{ form_errors(form) }}
+            {{ form_errors(form) }}
 
-        <div class="columns">
-            <div class="column is-6">
-                {{ form_row(form.customer_id) }}
+            <div class="columns">
+                <div class="column is-6">{{ form_row(form.customer_id) }}</div>
+
+                <div class="column is-3">{{ form_row(form.order_date) }}</div>
             </div>
 
-            <div class="column is-3">
-                {{ form_row(form.order_date) }}
-            </div>
-        </div>
+            <hr />
 
-        <hr />
+            <h2 class="title is-5">Products</h2>
 
-        <h2 class="title is-5">Products</h2>
+            <p class="mb-4">Enter the quantity of each product required. Leave unwanted products blank.</p>
 
-        <p class="mb-4">
-            Enter the quantity of each product required. Leave unwanted products blank.
-        </p>
-
-        <table class="table is-fullwidth is-striped">
-            <thead>
-                <tr>
-                    <th>Product</th>
-                    <th>Available stock</th>
-                    <th>Quantity</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                {% for product in products %}
-                    {% set quantity = form['quantity_' ~ product.product_id] %}
-
+            <table class="table is-fullwidth is-striped">
+                <thead>
                     <tr>
-                        <td class="is-vcentered">{{ product.product_name }}</td>
-                        <td class="is-vcentered">{{ product.total_stock }}</td>
-
-                        <td style="width: 12rem">
-                            {{ form_widget(quantity) }}
-                            {{ form_errors(quantity) }}
-                        </td>
+                        <th>Product</th>
+                        <th>Available stock</th>
+                        <th>Quantity</th>
                     </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+                </thead>
 
-        <div class="buttons mt-5">
-            <button class="button is-dark" type="submit">Create order</button>
-            <a class="button" href="{{ path('app_orders') }}">Cancel</a>
-        </div>
+                <tbody>
+                    {% for product in products %}
+                        {% set quantity = form['quantity_' ~ product.product_id] %}
+
+                        <tr>
+                            <td class="is-vcentered">{{ product.product_name }}</td>
+                            <td class="is-vcentered">{{ product.total_stock }}</td>
+
+                            <td style="width: 12rem">
+                                {{ form_widget(quantity) }}
+                                {{ form_errors(quantity) }}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="buttons mt-5">
+                <button class="button is-dark" type="submit">Create order</button>
+                <a class="button" href="{{ path('app_orders') }}">Cancel</a>
+            </div>
 
         {{ form_end(form) }}
     {% endif %}

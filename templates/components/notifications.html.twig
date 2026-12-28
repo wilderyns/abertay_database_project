@@ -1,7 +1,5 @@
 {% for type in ['success', 'error', 'warning', 'info'] %}
     {% for message in app.flashes(type) %}
-        <div class="notification is-light is-{{ type == 'error' ? 'danger' : type }}">
-            {{ message }}
-        </div>
+        <div class="notification is-light is-{{ type == 'error' ? 'danger' : type }}">{{ message }}</div>
     {% endfor %}
 {% endfor %}

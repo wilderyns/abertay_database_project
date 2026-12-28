@@ -22,34 +22,28 @@
             <tr>
                 <th>Customer</th>
                 <td>
-                    <a
-                        href="{{
+                    <a href="{{
                         path(
                             'app_customer_edit',
                             {
                                 id: order.customer_id
                             }
                         )
-                        }}">
-                        {{ order.customer }}
-                    </a>
+                        }}">{{ order.customer }}</a>
                 </td>
             </tr>
 
             <tr>
                 <th>Current salesperson</th>
                 <td>
-                    <a
-                        href="{{
+                    <a href="{{
                         path(
                             'app_employee_edit',
                             {
                                 id: order.employee_id
                             }
                         )
-                        }}">
-                        {{ order.salesperson }}
-                    </a>
+                        }}">{{ order.salesperson }}</a>
                 </td>
             </tr>
         </tbody>

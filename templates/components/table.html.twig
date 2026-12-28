@@ -1,7 +1,5 @@
 {% if rows is empty %}
-    <p class="has-text-grey">
-        No records found.
-    </p>
+    <p class="has-text-grey">No records found.</p>
 {% else %}
     <div class="table-container">
         <table class="table is-fullwidth is-striped is-hoverable">
@@ -12,10 +10,10 @@
                             <th>
                                 {{
                                     column
-                                        |replace({
-                                            '_': ' '
-                                        })
-                                        |title
+                                    |replace({
+                                        '_': ' '
+                                    })
+                                    |title
                                 }}
                             </th>
                         {% endif %}
@@ -38,18 +36,15 @@
 
                         {% if editRoute is defined %}
                             <td class="is-vcentered has-text-right">
-                                <a
-                                    class="button is-small"
-                                    href="{{
+                                <a class="button is-small"
+                                   href="{{
                                     path(
                                         editRoute,
                                         {
                                             id: row[editKey]
                                         }
                                     )
-                                    }}">
-                                    {{ actionLabel|default('Edit') }}
-                                </a>
+                                    }}">{{ actionLabel|default('Edit') }}</a>
                             </td>
                         {% endif %}
                     </tr>
@@ -59,8 +54,6 @@
     </div>
 
     {% if showCount ?? true %}
-        <p class="is-size-7 has-text-grey">
-            {{ rows|length }} records
-        </p>
+        <p class="is-size-7 has-text-grey">{{ rows|length }} records</p>
     {% endif %}
 {% endif %}

@@ -12,9 +12,8 @@
             <div class="level-item">
                 <nav class="pagination is-small" role="navigation" aria-label="Pagination">
                     {% if page > 1 %}
-                        <a
-                            class="pagination-previous"
-                            href="{{
+                        <a class="pagination-previous"
+                           href="{{
                             path(
                                 route,
                                 {
@@ -22,13 +21,10 @@
                                     page: 1
                                 }
                             )
-                            }}">
-                            First
-                        </a>
+                            }}">First</a>
 
-                        <a
-                            class="pagination-previous"
-                            href="{{
+                        <a class="pagination-previous"
+                           href="{{
                             path(
                                 route,
                                 {
@@ -36,9 +32,7 @@
                                     page: page - 1
                                 }
                             )
-                            }}">
-                            Previous
-                        </a>
+                            }}">Previous</a>
                     {% endif %}
 
                     <ul class="pagination-list">
@@ -50,9 +44,8 @@
                     </ul>
 
                     {% if page < totalPages %}
-                        <a
-                            class="pagination-next"
-                            href="{{
+                        <a class="pagination-next"
+                           href="{{
                             path(
                                 route,
                                 {
@@ -60,13 +53,10 @@
                                     page: page + 1
                                 }
                             )
-                            }}">
-                            Next
-                        </a>
+                            }}">Next</a>
 
-                        <a
-                            class="pagination-next"
-                            href="{{
+                        <a class="pagination-next"
+                           href="{{
                             path(
                                 route,
                                 {
@@ -74,9 +64,7 @@
                                     page: totalPages
                                 }
                             )
-                            }}">
-                            Last
-                        </a>
+                            }}">Last</a>
                     {% endif %}
                 </nav>
             </div>

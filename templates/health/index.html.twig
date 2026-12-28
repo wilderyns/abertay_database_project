@@ -7,9 +7,7 @@
 {% block body %}
     <h1 class="title is-4">Database health</h1>
 
-    <div class="notification is-success is-light">
-        Successfully connected to PostgreSQL.
-    </div>
+    <div class="notification is-success is-light">Successfully connected to PostgreSQL.</div>
 
     <h2 class="title is-5">Connection details</h2>
 
@@ -59,9 +57,9 @@
 
     {% if
         status.table_count == 0
-            or status.view_count == 0
-            or status.procedure_count == 0
-            or status.function_count == 0 %}
+        or status.view_count == 0
+        or status.procedure_count == 0
+        or status.function_count == 0 %}
         <div class="notification is-warning is-light mt-5">
             <h2 class="title is-5">Database setup incomplete</h2>
 

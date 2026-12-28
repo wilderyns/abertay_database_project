@@ -12,27 +12,21 @@
 {% if employee.end_date is null %}
     {{ form_start(assignmentForm) }}
 
-    {{ form_errors(assignmentForm) }}
+        {{ form_errors(assignmentForm) }}
 
-    <div class="columns is-vcentered">
-        <div class="column is-4">
-            {{ form_row(assignmentForm.department_id) }}
-        </div>
+        <div class="columns is-vcentered">
+            <div class="column is-4">{{ form_row(assignmentForm.department_id) }}</div>
 
-        <div class="column is-3">
-            {{ form_row(assignmentForm.start_date) }}
-        </div>
+            <div class="column is-3">{{ form_row(assignmentForm.start_date) }}</div>
 
-        <div class="column is-narrow">
-            <button class="button is-dark mt-5" type="submit">Assign department</button>
+            <div class="column is-narrow">
+                <button class="button is-dark mt-5" type="submit">Assign department</button>
+            </div>
         </div>
-    </div>
 
     {{ form_end(assignmentForm) }}
 {% else %}
-    <p class="has-text-grey">
-        Department assignment is unavailable for employees with a leaving date.
-    </p>
+    <p class="has-text-grey">Department assignment is unavailable for employees with a leaving date.</p>
 {% endif %}
 
 <h2 class="title is-5 mt-6">Department history</h2>
