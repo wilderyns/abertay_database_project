@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Order Details
+{% endblock %}
+
+{% block body %}
+    <h1 class="title is-4">Order details</h1>
+
+    <table class="table is-fullwidth">
+        <tbody>
+            <tr>
+                <th>Order reference</th>
+                <td>{{ order.order_id }}</td>
+            </tr>
+
+            <tr>
+                <th>Order date</th>
+                <td>{{ order.order_date|date('d/m/Y') }}</td>
+            </tr>
+
+            <tr>
+                <th>Customer</th>
+                <td>
+                    <a
+                        href="{{
+                        path(
+                            'app_customer_edit',
+                            {
+                                id: order.customer_id
+                            }
+                        )
+                        }}">
+                        {{ order.customer }}
+                    </a>
+                </td>
+            </tr>
+
+            <tr>
+                <th>Current salesperson</th>
+                <td>
+                    <a
+                        href="{{
+                        path(
+                            'app_employee_edit',
+                            {
+                                id: order.employee_id
+                            }
+                        )
+                        }}">
+                        {{ order.salesperson }}
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2 class="title is-5 mt-6">Order items</h2>
+
+    {% include 'components/table.html.twig' with {
+        rows: items
+    } only %}
+
+    <div class="buttons mt-5">
+        <a class="button" href="{{ path('app_orders') }}">Back to orders</a>
+    </div>
+{% endblock %}

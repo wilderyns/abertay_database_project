@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Add Department
+{% endblock %}
+
+{% block body %}
+    <h1 class="title is-4">Add department</h1>
+
+    <div style="max-width: 32rem">
+        {{ form_start(form) }}
+        {{ form_errors(form) }}
+
+        {{ form_row(form.name) }}
+
+        <div class="buttons mt-5">
+            <button class="button is-dark" type="submit">Create department</button>
+            <a class="button" href="{{ path('app_departments') }}">Cancel</a>
+        </div>
+
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

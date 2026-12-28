@@ -1,0 +1,42 @@
+name: database_symfony
+
+services:
+  alwilde-database:
+    image: postgres:19-alpine
+
+    ports:
+          - "127.0.0.1:5432:5432"
+
+    environment:
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./sql:/var/www/sql:ro
+      - ./seeds:/var/www/seeds:ro
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  alwilde-web:
+    build: .
+
+    ports:
+      - "127.0.0.1:8081:8000"
+
+    volumes:
+      - .:/var/www/html
+
+    depends_on:
+      alwilde-database:
+        condition: service_healthy
+
+    command: php -S 0.0.0.0:8000 -t public
+
+volumes:
+  pgdata:

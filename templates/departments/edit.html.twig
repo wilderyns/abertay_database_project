@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Edit Department
+{% endblock %}
+
+{% block body %}
+    <h1 class="title is-4">{{ department.name }}</h1>
+
+    <div style="max-width: 32rem">
+        {{ form_start(form) }}
+        {{ form_errors(form) }}
+
+        {{ form_row(form.name) }}
+
+        <div class="buttons mt-5">
+            <button class="button is-dark" type="submit">Save changes</button>
+            <a class="button" href="{{ path('app_departments') }}">Cancel</a>
+        </div>
+
+        {{ form_end(form) }}
+    </div>
+
+    {% include 'departments/_manager.html.twig' %}
+
+    <hr />
+
+    {% include 'departments/_locations.html.twig' %}
+
+    <hr />
+
+    <h2 class="title is-5">Current employees</h2>
+
+    {% include 'components/table.html.twig' with {
+        rows: employees,
+        editRoute: 'app_employee_edit',
+        editKey: 'employee_id'
+    } only %}
+{% endblock %}

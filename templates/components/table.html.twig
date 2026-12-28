@@ -1,0 +1,66 @@
+{% if rows is empty %}
+    <p class="has-text-grey">
+        No records found.
+    </p>
+{% else %}
+    <div class="table-container">
+        <table class="table is-fullwidth is-striped is-hoverable">
+            <thead>
+                <tr>
+                    {% for column in rows|first|keys %}
+                        {% if not (column ends with '_id') %}
+                            <th>
+                                {{
+                                    column
+                                        |replace({
+                                            '_': ' '
+                                        })
+                                        |title
+                                }}
+                            </th>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if editRoute is defined %}
+                        <th></th>
+                    {% endif %}
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for row in rows %}
+                    <tr>
+                        {% for column, value in row %}
+                            {% if not (column ends with '_id') %}
+                                <td class="is-vcentered">{{ value ?? '-' }}</td>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if editRoute is defined %}
+                            <td class="is-vcentered has-text-right">
+                                <a
+                                    class="button is-small"
+                                    href="{{
+                                    path(
+                                        editRoute,
+                                        {
+                                            id: row[editKey]
+                                        }
+                                    )
+                                    }}">
+                                    {{ actionLabel|default('Edit') }}
+                                </a>
+                            </td>
+                        {% endif %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if showCount ?? true %}
+        <p class="is-size-7 has-text-grey">
+            {{ rows|length }} records
+        </p>
+    {% endif %}
+{% endif %}

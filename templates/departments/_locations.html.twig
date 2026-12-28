@@ -1,0 +1,79 @@
+<hr>
+
+<h2 class="title is-5">Locations</h2>
+
+{% for locationId, location in locationForms %}
+
+    <div class="columns is-vcentered">
+
+        <div class="column">
+
+            {{ form_start(location.form) }}
+            {{ form_errors(location.form) }}
+
+                <div class="columns is-vcentered">
+
+                    <div class="column">
+                        {{ form_row(location.form.name) }}
+                    </div>
+
+                    <div class="column is-2">
+                        <label class="label">Projects</label>
+                        <p>{{ location.project_count }}</p>
+                    </div>
+
+                    <div class="column is-narrow">
+                        <button class="button is-dark mt-5" type="submit">Save</button>
+                    </div>
+
+                </div>
+
+            {{ form_end(location.form) }}
+
+        </div>
+
+        <div class="column is-narrow">
+
+            <form method="post" action="{{ path('app_location_delete', {
+                id: department.department_id,
+                locationId: locationId
+            }) }}">
+
+                <input type="hidden" name="_token"
+                       value="{{ csrf_token('delete_location_' ~ locationId) }}">
+
+                <button class="button is-danger is-light mt-5" type="submit"
+                        onclick="return confirm('Remove this location?')"
+                        {% if location.project_count > 0 %}disabled{% endif %}>
+                    Remove
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+{% else %}
+
+    <p class="has-text-grey">No locations recorded.</p>
+
+{% endfor %}
+
+<h3 class="title is-6 mt-5">Add location</h3>
+
+{{ form_start(newLocationForm) }}
+{{ form_errors(newLocationForm) }}
+
+    <div class="columns is-vcentered">
+
+        <div class="column is-6">
+            {{ form_row(newLocationForm.name) }}
+        </div>
+
+        <div class="column is-narrow">
+            <button class="button is-dark mt-5" type="submit">Add location</button>
+        </div>
+
+    </div>
+
+{{ form_end(newLocationForm) }}

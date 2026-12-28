@@ -1,0 +1,85 @@
+{% if total > 0 %}
+    <div class="level mt-5">
+        <div class="level-left">
+            <div class="level-item">
+                <p class="is-size-7 has-text-grey">
+                    Showing {{ firstRecord }}–{{ lastRecord }} of {{ total }} records
+                </p>
+            </div>
+        </div>
+
+        <div class="level-right">
+            <div class="level-item">
+                <nav class="pagination is-small" role="navigation" aria-label="Pagination">
+                    {% if page > 1 %}
+                        <a
+                            class="pagination-previous"
+                            href="{{
+                            path(
+                                route,
+                                {
+                                    search: search,
+                                    page: 1
+                                }
+                            )
+                            }}">
+                            First
+                        </a>
+
+                        <a
+                            class="pagination-previous"
+                            href="{{
+                            path(
+                                route,
+                                {
+                                    search: search,
+                                    page: page - 1
+                                }
+                            )
+                            }}">
+                            Previous
+                        </a>
+                    {% endif %}
+
+                    <ul class="pagination-list">
+                        <li>
+                            <span class="pagination-link is-current" aria-current="page">
+                                {{ page }} / {{ totalPages }}
+                            </span>
+                        </li>
+                    </ul>
+
+                    {% if page < totalPages %}
+                        <a
+                            class="pagination-next"
+                            href="{{
+                            path(
+                                route,
+                                {
+                                    search: search,
+                                    page: page + 1
+                                }
+                            )
+                            }}">
+                            Next
+                        </a>
+
+                        <a
+                            class="pagination-next"
+                            href="{{
+                            path(
+                                route,
+                                {
+                                    search: search,
+                                    page: totalPages
+                                }
+                            )
+                            }}">
+                            Last
+                        </a>
+                    {% endif %}
+                </nav>
+            </div>
+        </div>
+    </div>
+{% endif %}

@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ editing ? 'Edit Customer' : 'Add Customer' }}{% endblock %}
+
+{% block body %}
+
+    <h1 class="title is-4">
+        {{ editing ? customer.first_name ~ ' ' ~ customer.last_name : 'Add customer' }}
+    </h1>
+
+    {% if salespeople is empty %}
+        <div class="notification is-warning is-light">
+            There are currently no employees assigned to Sales.
+            <a href="{{ path('app_employees') }}">Manage employees</a>
+        </div>
+    {% elseif requiresReassignment %}
+        <div class="notification is-warning is-light">
+            The existing salesperson is no longer eligible.
+            Please select a replacement.
+        </div>
+    {% endif %}
+
+    <div style="max-width: 32rem">
+
+        {{ form_start(form) }}
+        {{ form_errors(form) }}
+
+            {{ form_row(form.first_name) }}
+            {{ form_row(form.last_name) }}
+            {{ form_row(form.employee_id) }}
+
+            <div class="buttons mt-5">
+                <button class="button is-dark" type="submit" {% if salespeople is empty %}disabled{% endif %}>
+                    {{ editing ? 'Save changes' : 'Create customer' }}
+                </button>
+
+                <a class="button" href="{{ path('app_customers') }}">Cancel</a>
+            </div>
+
+        {{ form_end(form) }}
+
+    </div>
+
+{% endblock %}

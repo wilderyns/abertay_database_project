@@ -1,0 +1,56 @@
+<hr />
+
+<h2 class="title is-5">Department manager</h2>
+
+<p class="mb-4">
+    Current manager:{% if department.manager_id %}
+        <strong>
+            <a
+                href="{{
+                path(
+                    'app_employee_edit',
+                    {
+                        id: department.manager_id
+                    }
+                )
+                }}">
+                {{ department.manager_name }}
+            </a>
+        </strong>
+
+        <span class="has-text-grey">(since {{ department.manager_start_date|date('d/m/Y') }})</span>
+    {% else %}
+        <strong>Unassigned</strong>
+    {% endif %}
+</p>
+
+{% if eligibleEmployees is not empty %}
+    {{ form_start(managerForm) }}
+    {{ form_errors(managerForm) }}
+
+    <div class="columns is-vcentered">
+        <div class="column is-4">
+            {{ form_row(managerForm.employee_id) }}
+        </div>
+
+        <div class="column is-3">
+            {{ form_row(managerForm.start_date) }}
+        </div>
+
+        <div class="column is-narrow">
+            <button class="button is-dark mt-5" type="submit">Appoint manager</button>
+        </div>
+    </div>
+
+    {{ form_end(managerForm) }}
+{% else %}
+    <p class="has-text-grey">
+        An employee can be promoted to manager by editing their employee record.
+    </p>
+{% endif %}
+
+<h2 class="title is-5 mt-6">Management history</h2>
+
+{% include 'components/table.html.twig' with {
+    rows: managerHistory
+} only %}

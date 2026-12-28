@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Orders
+{% endblock %}
+
+{% block body %}
+    <h1 class="title is-4">Orders</h1>
+
+    <div class="buttons mb-5">
+        <a class="button is-dark" href="{{ path('app_order_new') }}">Create order</a>
+    </div>
+
+    {% include 'components/table.html.twig' with {
+        rows: orders,
+        editRoute: 'app_order_view',
+        editKey: 'order_id',
+        actionLabel: 'View'
+    } only %}
+{% endblock %}

@@ -1,0 +1,108 @@
+<hr />
+
+<h2 class="title is-5">Project assignments</h2>
+
+{% for employeeId, assignment in assignmentForms %}
+    <div class="columns is-vcentered">
+        <div class="column">
+            <label class="label">Employee</label>
+
+            <a
+                href="{{
+                path(
+                    'app_employee_edit',
+                    {
+                        id: employeeId
+                    }
+                )
+                }}">
+                {{ assignment.employee_name }}
+            </a>
+
+            <p class="is-size-7 has-text-grey">
+                {{ assignment.email }}
+            </p>
+        </div>
+
+        <div class="column">
+            <label class="label">Department</label>
+            <p>
+                {{ assignment.department }}
+            </p>
+        </div>
+
+        <div class="column is-4">
+            {{ form_start(assignment.form) }}
+            {{ form_errors(assignment.form) }}
+
+            <div class="columns is-vcentered">
+                <div class="column">
+                    {{ form_row(assignment.form.hours_per_week) }}
+                </div>
+
+                <div class="column is-narrow">
+                    <button class="button is-dark mt-5" type="submit">Save</button>
+                </div>
+            </div>
+
+            {{ form_end(assignment.form) }}
+        </div>
+
+        <div class="column is-narrow">
+            <form
+                method="post"
+                action="{{
+                path(
+                    'app_project_employee_remove',
+                    {
+                        id: project.project_id,
+                        employeeId: employeeId
+                    }
+                )
+                }}">
+                <input
+                    type="hidden"
+                    name="_token"
+                    value="{{ csrf_token('remove_assignment_' ~ project.project_id ~ '_' ~ employeeId) }}" />
+
+                <button
+                    class="button is-danger is-light mt-5"
+                    type="submit"
+                    onclick="return confirm('Remove employee from project?')">
+                    Remove
+                </button>
+            </form>
+        </div>
+    </div>
+{% else %}
+    <p class="has-text-grey">
+        No employees assigned to this project.
+    </p>
+{% endfor %}
+
+<h3 class="title is-6 mt-6">Assign employee</h3>
+
+{% if availableEmployees is not empty %}
+    {{ form_start(newAssignmentForm) }}
+    {{ form_errors(newAssignmentForm) }}
+
+    <div class="columns is-vcentered">
+        <div class="column is-6">
+            {{ form_row(newAssignmentForm.employee_id) }}
+        </div>
+
+        <div class="column is-2">
+            {{ form_row(newAssignmentForm.hours_per_week) }}
+        </div>
+
+        <div class="column is-narrow">
+            <button class="button is-dark mt-5" type="submit">Assign employee</button>
+        </div>
+    </div>
+
+    {{ form_end(newAssignmentForm) }}
+{% else %}
+    <p class="has-text-grey">
+        No employees available for assignment.
+    </p>
+{% endif %}

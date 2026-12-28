@@ -1,0 +1,76 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Database Health
+{% endblock %}
+
+{% block body %}
+    <h1 class="title is-4">Database health</h1>
+
+    <div class="notification is-success is-light">
+        Successfully connected to PostgreSQL.
+    </div>
+
+    <h2 class="title is-5">Connection details</h2>
+
+    <table class="table is-fullwidth is-striped">
+        <tbody>
+            <tr>
+                <th>Database</th>
+                <td>{{ status.database_name }}</td>
+            </tr>
+            <tr>
+                <th>Username</th>
+                <td>{{ status.username }}</td>
+            </tr>
+            <tr>
+                <th>PostgreSQL version</th>
+                <td>{{ status.version }}</td>
+            </tr>
+            <tr>
+                <th>Server time</th>
+                <td>{{ status.server_time }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2 class="title is-5 mt-6">Database objects</h2>
+
+    <table class="table is-fullwidth is-striped">
+        <tbody>
+            <tr>
+                <th>Tables</th>
+                <td>{{ status.table_count }}</td>
+            </tr>
+            <tr>
+                <th>Views</th>
+                <td>{{ status.view_count }}</td>
+            </tr>
+            <tr>
+                <th>Procedures</th>
+                <td>{{ status.procedure_count }}</td>
+            </tr>
+            <tr>
+                <th>Functions</th>
+                <td>{{ status.function_count }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    {% if
+        status.table_count == 0
+            or status.view_count == 0
+            or status.procedure_count == 0
+            or status.function_count == 0 %}
+        <div class="notification is-warning is-light mt-5">
+            <h2 class="title is-5">Database setup incomplete</h2>
+
+            <p class="mb-4">
+                You're missing tables, views, procedures, or functions and things won't work at all without them. Click
+                below to go and create them:
+            </p>
+
+            <a class="button is-warning" href="{{ path('app_scripts') }}">Go to database scripts</a>
+        </div>
+    {% endif %}
+{% endblock %}

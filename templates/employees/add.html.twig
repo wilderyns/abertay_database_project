@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    New employee
+{% endblock %}
+
+{% block body %}
+    <h1 class="title">New employee</h1>
+
+    {% include 'employees/_form.html.twig' with {
+        form: form,
+        submit_label: 'Create employee'
+    } %}
+{% endblock %}

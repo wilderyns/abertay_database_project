@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Departments
+{% endblock %}
+
+{% block body %}
+    <h1 class="title is-4">Departments</h1>
+
+    <div class="buttons mb-5">
+        <a class="button is-dark" href="{{ path('app_department_new') }}">Add department</a>
+    </div>
+
+    {% include 'components/table.html.twig' with {
+        rows: departments,
+        editRoute: 'app_department_edit',
+        editKey: 'department_id'
+    } only %}
+{% endblock %}

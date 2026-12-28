@@ -1,0 +1,83 @@
+{{ form_start(form) }}
+
+{{ form_errors(form) }}
+
+<h2 class="title is-5">Personal details</h2>
+
+<div class="columns">
+    <div class="column">
+        {{ form_row(form.first_name) }}
+    </div>
+    <div class="column">
+        {{ form_row(form.last_name) }}
+    </div>
+</div>
+
+<div class="columns">
+    <div class="column">
+        {{ form_row(form.dob) }}
+    </div>
+    <div class="column">
+        {{ form_row(form.national_insurance) }}
+    </div>
+</div>
+
+<hr />
+
+<h2 class="title is-5">Contact details</h2>
+
+{{ form_row(form.email) }}
+
+<div class="columns">
+    <div class="column">
+        {{ form_row(form.phone) }}
+    </div>
+    <div class="column">
+        {{ form_row(form.phone_type) }}
+    </div>
+</div>
+
+{{ form_row(form.address1) }}
+{{ form_row(form.address2) }}
+
+<div class="columns">
+    <div class="column">
+        {{ form_row(form.town) }}
+    </div>
+    <div class="column">
+        {{ form_row(form.county) }}
+    </div>
+    <div class="column">
+        {{ form_row(form.postcode) }}
+    </div>
+</div>
+
+<hr />
+
+<h2 class="title is-5">Employment details</h2>
+
+<div class="columns">
+    <div class="column">
+        {{ form_row(form.start_date) }}
+    </div>
+    <div class="column">
+        {{ form_row(form.end_date) }}
+    </div>
+</div>
+
+<div class="columns">
+    <div class="column">
+        {{ form_row(form.salary) }}
+    </div>
+    <div class="column">
+        {{ form_row(form.supervisor_id) }}
+    </div>
+</div>
+
+<div class="buttons mt-5">
+    <button class="button is-dark" type="submit">{{ submit_label|default('Save changes') }}</button>
+
+    <a class="button" href="{{ path('app_employees') }}">Cancel</a>
+</div>
+
+{{ form_end(form) }}

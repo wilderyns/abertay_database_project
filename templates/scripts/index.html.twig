@@ -1,0 +1,87 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Database Scripts
+{% endblock %}
+
+{% block body %}
+    <h1 class="title is-4">Database scripts</h1>
+
+    <table class="table is-fullwidth is-striped">
+        <thead>
+            <tr>
+                <th>Script</th>
+                <th>Description</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for key, script in scripts %}
+                <tr>
+                    <td class="is-vcentered">
+                        <strong>{{ script.name }}</strong>
+                        <br />
+                        <code>{{ script.file }}</code>
+                    </td>
+
+                    <td class="is-vcentered">{{ script.description|raw }}</td>
+
+                    <td class="is-vcentered has-text-right">
+                        <form
+                            method="post"
+                            action="{{
+                            path(
+                                'app_scripts_run',
+                                {
+                                    name: key
+                                }
+                            )
+                            }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('run_' ~ key) }}" />
+
+                            {% if script.destructive %}
+                                <label class="checkbox mr-3">
+                                    <input type="checkbox" name="confirm" value="yes" required />Confirm
+                                </label>
+                            {% endif %}
+
+                            <button
+                                class="button is-small {{ script.destructive ? 'is-danger' : 'is-dark' }}"
+                                type="submit">
+                                Run
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% for result in app.flashes('script_result') %}
+        <hr />
+
+        <h2 class="title is-5">Script output</h2>
+
+        <div class="notification is-light {{ result.success ? 'is-success' : 'is-danger' }}">
+            <strong>{{ result.name }}</strong>
+            {{ result.success ? 'completed successfully.' : 'failed.' }}
+        </div>
+
+        {% if result.output %}
+            <pre>
+                {{ result.output }}
+            </pre>
+        {% endif %}
+
+        {% if result.errors %}
+            <pre class="mt-3">
+                {{ result.errors }}
+            </pre>
+        {% endif %}
+
+        <p class="is-size-7 has-text-grey mt-3">
+            Exit code: {{ result.exit_code }}
+        </p>
+    {% endfor %}
+{% endblock %}

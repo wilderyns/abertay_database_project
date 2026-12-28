@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {{ editing ? 'Edit' : 'Add' }} {{ type|capitalize }}
+{% endblock %}
+
+{% block body %}
+    <h1 class="title is-4">{{ editing ? record.name : 'Add ' ~ type }}</h1>
+
+    <div style="max-width: 32rem">
+        {{ form_start(form) }}
+        {{ form_errors(form) }}
+
+        {{ form_row(form.name) }}
+
+        <div class="buttons mt-5">
+            <button class="button is-dark" type="submit">{{ editing ? 'Save changes' : 'Create ' ~ type }}</button>
+
+            <a class="button" href="{{ path(indexRoute) }}">Cancel</a>
+        </div>
+
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

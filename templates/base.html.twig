@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        <title>
+            {% block title %}
+                Company Database
+            {% endblock %}
+        </title>
+
+        <link rel="stylesheet" href="{{ asset('css/bulma.min.css') }}" />
+    </head>
+
+    <body>
+        <section class="section">
+            <div class="columns is-variable is-6">
+                <aside class="column is-2">
+                    <h1 class="title is-5">Company Database</h1>
+
+                    <nav class="menu">
+                        <p class="menu-label">
+                            Company
+                        </p>
+
+                        <ul class="menu-list">
+                            <li><a href="{{ path('app_employees') }}">Employees</a></li>
+                            <li><a href="{{ path('app_departments') }}">Departments</a></li>
+                            <li><a href="{{ path('app_projects') }}">Projects</a></li>
+                            <li><a href="{{ path('app_customers') }}">Customers</a></li>
+                            <li><a href="{{ path('app_products') }}">Products</a></li>
+                            <li><a href="{{ path('app_warehouses') }}">Warehouses</a></li>
+                            <li><a href="{{ path('app_inventory') }}">Inventory management</a></li>
+                            <li><a href="{{ path('app_orders') }}">Orders</a></li>
+                        </ul>
+
+                        <p class="menu-label">
+                            System
+                        </p>
+
+                        <ul class="menu-list">
+                            <li><a href="{{ path('app_health') }}">Database health</a></li>
+                            <li><a href="{{ path('app_scripts') }}">Database scripts</a></li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <main class="column">
+                    {% include 'components/notifications.html.twig' %}
+
+                    {% block body %}
+
+                    {% endblock %}
+                </main>
+            </div>
+        </section>
+    </body>
+</html>

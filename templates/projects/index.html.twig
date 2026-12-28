@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Projects
+{% endblock %}
+
+{% block body %}
+    <h1 class="title is-4">Projects</h1>
+
+    <div class="buttons mb-5">
+        <a class="button is-dark" href="{{ path('app_project_new') }}">Add project</a>
+    </div>
+
+    {% include 'components/table.html.twig' with {
+        rows: projects,
+        editRoute: 'app_project_edit',
+        editKey: 'project_id'
+    } only %}
+{% endblock %}

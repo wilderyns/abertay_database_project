@@ -1,0 +1,68 @@
+{% use "form_div_layout.html.twig" %}
+
+{% block form_row %}
+    <div class="field">
+        {{
+            form_label(
+                form,
+                null,
+                {
+                    label_attr: {
+                        class: 'label'
+                    }
+                }
+            )
+        }}
+
+        <div class="control">
+            {{ form_widget(form) }}
+        </div>
+
+        {{ form_errors(form) }}
+        {{ form_help(form) }}
+    </div>
+{% endblock %}
+
+{% block form_widget_simple %}
+    {% if (type|default('text')) != 'hidden' %}
+        {% set attr =
+            attr|merge({
+                class: ((attr.class|default('')) ~ ' input')|trim
+            })
+        %}
+    {% endif %}
+
+    {{ parent() }}
+{% endblock %}
+
+{% block choice_widget_collapsed %}
+    <div class="select is-fullwidth">
+        {{ parent() }}
+    </div>
+{% endblock %}
+
+{% block textarea_widget %}
+    {% set attr =
+        attr|merge({
+            class: ((attr.class|default('')) ~ ' textarea')|trim
+        })
+    %}
+
+    {{ parent() }}
+{% endblock %}
+
+{% block form_errors %}
+    {% for error in errors %}
+        <p class="help is-danger">
+            {{ error.message }}
+        </p>
+    {% endfor %}
+{% endblock %}
+
+{% block form_help %}
+    {% if help is not empty %}
+        <p class="help">
+            {{ help }}
+        </p>
+    {% endif %}
+{% endblock %}

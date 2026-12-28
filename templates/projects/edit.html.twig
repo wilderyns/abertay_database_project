@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ editing ? 'Edit Project' : 'Add Project' }}{% endblock %}
+
+{% block body %}
+
+    <h1 class="title is-4">{{ editing ? project.name : 'Add project' }}</h1>
+
+    {% if locations is empty %}
+        <div class="notification is-warning is-light">
+            A department location must be created before adding a project.
+            <a href="{{ path('app_departments') }}">Manage departments</a>
+        </div>
+    {% endif %}
+
+    <div style="max-width: 32rem">
+
+        {{ form_start(form) }}
+        {{ form_errors(form) }}
+
+            {{ form_row(form.name) }}
+            {{ form_row(form.department_id) }}
+            {{ form_row(form.location_id) }}
+
+            <div class="buttons mt-5">
+
+                <button class="button is-dark" type="submit" {% if locations is empty %}disabled{% endif %}>
+                    {{ editing ? 'Save changes' : 'Create project' }}
+                </button>
+
+                <a class="button" href="{{ path('app_projects') }}">Cancel</a>
+
+            </div>
+
+        {{ form_end(form) }}
+
+    </div>
+
+    {% if editing %}
+        {% include 'projects/_assignments.html.twig' %}
+    {% endif %}
+
+{% endblock %}
