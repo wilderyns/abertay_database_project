@@ -10,4 +10,6 @@ DROP PROCEDURE IF EXISTS assign_department, assign_department_manager, assign_pr
 \echo Dropping database tables
 DROP TABLE IF EXISTS inventory, warehouses, product_order, products, orders, customers, project_assignment, department_manager, department_assignment, dependants, projects, locations, employees, departments RESTRICT;
 
+DROP FUNCTION IF EXISTS get_employee_hours (UUID);
+
 \echo Database objects dropped successfully

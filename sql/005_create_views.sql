@@ -32,7 +32,8 @@ SELECT
     e.start_date,
     e.end_date,
     e.last_name,
-    e.first_name
+    e.first_name,
+    get_employee_hours (e.employee_id) AS weekly_hours
 FROM
     employees e
     LEFT JOIN department_assignment da ON da.employee_id = e.employee_id

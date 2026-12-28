@@ -9,6 +9,7 @@ SELECT
     town,
     start_date,
     end_date,
+    weekly_hours,
     -- Window functions, hell yeah! We want the total count so pagination works but don't want *just* the count, so OVER() lets us annotate the result of the aggregate function as opposed to replacing it
     COUNT(*) OVER () AS total_count
 FROM

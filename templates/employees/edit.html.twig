@@ -14,6 +14,13 @@
 
     {% include 'employees/_department.html.twig' %}
 
+    <br>
+    <h2 class="title is-6">Weekly Hours</h2>
+
+    <span class="{{ employee.weekly_hours > 40 ? 'has-text-danger' : '' }}">This employee works {{ employee.weekly_hours }} hours per week</span>
+    </td>
+    <br>
+
     {% include 'employees/_dependants.html.twig' %}
 
     {% include 'components/delete.html.twig' with {
