@@ -40,7 +40,7 @@ final class SqlService
     }
 
     /**
-     * Execute a stored procedure.
+     * Execute a stored procedure. If the procedure is a CRUD operation (create, read, update, delete), the corresponding sql query will be run (which should in turn call the needed procedure with parameters). Otherwise the procedure's call will be loaded from the actions directory.
      * @param string $name
      * @param array $params
      */
