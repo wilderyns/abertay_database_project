@@ -46,7 +46,11 @@ final class SqlService
      */
     public function action(string $name, array $params = []): void
     {
-        $sql = $this->load('actions', $name);
+        $prefix = explode('_', $name, 2)[0];
+        $sql = match ($prefix) {
+            'create', 'delete' => $this->loadQuery($name),
+            default => $this->load('actions', $name),
+        };
 
         $this->connection->executeStatement($sql, $params);
     }
@@ -55,7 +59,7 @@ final class SqlService
     {
         $prefix = explode('_', $name, 2)[0];
         $operation = match ($prefix) {
-            'add' => 'create',
+            'add', 'create' => 'create',
             'get' => 'read',
             'update' => 'update',
             'delete' => 'delete',

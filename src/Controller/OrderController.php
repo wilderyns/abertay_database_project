@@ -72,7 +72,7 @@ final class OrderController extends AbstractController
                 $this->sql->action('create_order', [
                     'customer_id' => $data['customer_id'],
                     'order_date' => $data['order_date'],
-                    'items' => json_encode((object) $items, JSON_THROW_ON_ERROR),
+                    'products' => json_encode((object) $items, JSON_THROW_ON_ERROR),
                 ]);
 
                 $this->addFlash('success', 'Order created successfully.');
