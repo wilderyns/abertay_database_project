@@ -262,4 +262,44 @@ final class DepartmentController extends AbstractController
             'id' => $id,
         ]);
     }
+
+    /**
+     * Delete a department.
+     */
+    #[Route(
+        '/{id}/delete',
+        name: 'app_department_delete',
+        requirements: ['id' => Requirement::UUID],
+        methods: ['POST'],
+    )]
+    public function delete(string $id, Request $request): Response
+    {
+        // Validate the CSRF token.
+        if (!$this->isCsrfTokenValid('delete_department_' . $id, $request->request->getString('_token'))) {
+            throw $this->createAccessDeniedException('Invalid CSRF token.');
+        }
+
+        try {
+            $this->sql->action('delete_department', [
+                'department_id' => $id,
+                'version' => $request->request->getInt('version'),
+            ]);
+            $this->addFlash('success', 'Department deleted successfully.');
+
+            return $this->redirectToRoute('app_departments');
+        } catch (DriverException $e) {
+            $message = 'Unable to delete department.';
+
+            // Retrieve the exception raised by PostgreSQL.
+            if ($e->getSQLState() === 'P0001' && preg_match('/ERROR:\s+([^\r\n]+)/', $e->getMessage(), $matches)) {
+                $message = $matches[1];
+            }
+
+            $this->addFlash('error', $message);
+
+            return $this->redirectToRoute('app_department_edit', [
+                'id' => $id,
+            ]);
+        }
+    }
 }

@@ -36,4 +36,12 @@
         editRoute: 'app_employee_edit',
         editKey: 'employee_id'
     } only %}
+
+    {%include 'components/delete.html.twig' with {
+        entity: 'department',
+        route: 'app_department_delete',
+        id: department.department_id,
+        version: department.version
+    } only %}
+
 {% endblock %}
