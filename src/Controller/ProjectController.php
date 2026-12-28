@@ -253,4 +253,31 @@ final class ProjectController extends AbstractController
             'id' => $id,
         ]);
     }
+
+    /**
+     * Deletes a project.
+     */
+    #[Route('/{id}/delete', name: 'app_project_delete', requirements: ['id' => Requirement::UUID], methods: ['POST'])]
+    public function delete(string $id, Request $request): Response
+    {
+        if (!$this->isCsrfTokenValid('delete_project_' . $id, $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException('Invalid CSRF token.');
+        }
+
+        try {
+            $this->sql->action('delete_project', [
+                'project_id' => $id,
+                'version' => $request->request->getInt('version'),
+            ]);
+            $this->addFlash('success', 'Project deleted successfully.');
+        } catch (DriverException $e) {
+            if ($e->getSQLState() === 'P0001') {
+                $this->addFlash('error', 'Project could not be deleted. It may have active assignments.');
+            } else {
+                throw $e;
+            }
+        }
+
+        return $this->redirectToRoute('app_projects');
+    }
 }

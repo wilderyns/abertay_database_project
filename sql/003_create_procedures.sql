@@ -13,4 +13,5 @@
 -- Deletions
 \ir procedures/delete_employee.sql
 \ir procedures/delete_department.sql
+\ir procedures/delete_project.sql
 \echo Procedures created successfully

@@ -38,6 +38,14 @@
 
     {% if editing %}
         {% include 'projects/_assignments.html.twig' %}
+
+
+        {% include 'components/delete.html.twig' with {
+            entity: 'project',
+            id: project.project_id,
+            version: project.version,
+            route: 'app_project_delete',
+        } only %}
     {% endif %}
 
 {% endblock %}
