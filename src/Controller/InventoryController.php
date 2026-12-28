@@ -225,4 +225,74 @@ final class InventoryController extends AbstractController
             'indexRoute' => $indexRoute,
         ]);
     }
+    #[Route(
+        '/products/{id}/delete',
+        name: 'app_product_delete',
+        requirements: ['id' => Requirement::UUID],
+        methods: ['POST'],
+    )]
+    public function deleteProduct(string $id, Request $request): Response
+    {
+        if (!$this->isCsrfTokenValid('delete_product_' . $id, $request->request->getString('_token'))) {
+            throw $this->createAccessDeniedException('Invalid CSRF token.');
+        }
+
+        try {
+            $this->sql->action('delete_product', [
+                'product_id' => $id,
+                'version' => $request->request->getString('version'),
+            ]);
+
+            $this->addFlash('success', 'Product deleted successfully.');
+
+            return $this->redirectToRoute('app_products');
+        } catch (DriverException $e) {
+            $message = 'Unable to delete product.';
+
+            if ($e->getSQLState() === 'P0001' && preg_match('/ERROR:\s+([^\r\n]+)/', $e->getMessage(), $matches)) {
+                $message = $matches[1];
+            }
+
+            $this->addFlash('error', $message);
+
+            return $this->redirectToRoute('app_product_edit', [
+                'id' => $id,
+            ]);
+        }
+    }
+    #[Route(
+        '/warehouses/{id}/delete',
+        name: 'app_warehouse_delete',
+        requirements: ['id' => Requirement::UUID],
+        methods: ['POST'],
+    )]
+    public function deleteWarehouse(string $id, Request $request): Response
+    {
+        if (!$this->isCsrfTokenValid('delete_warehouse_' . $id, $request->request->getString('_token'))) {
+            throw $this->createAccessDeniedException('Invalid CSRF token.');
+        }
+
+        try {
+            $this->sql->action('delete_warehouse', [
+                'warehouse_id' => $id,
+                'version' => $request->request->getString('version'),
+            ]);
+
+            $this->addFlash('success', 'Warehouse deleted successfully.');
+
+            return $this->redirectToRoute('app_warehouses');
+        } catch (DriverException $e) {
+            $message = 'Unable to delete warehouse.';
+
+            if ($e->getSQLState() === 'P0001' && preg_match('/ERROR:\s+([^\r\n]+)/', $e->getMessage(), $matches)) {
+                $message = $matches[1];
+            }
+
+            $this->addFlash('error', $message);
+
+            return $this->redirectToRoute('app_warehouse_edit', [
+                'id' => $id,
+            ]);
+        }
+    }
 }

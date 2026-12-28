@@ -21,4 +21,13 @@
 
         {{ form_end(form) }}
     </div>
+
+    {% if editing %}
+        {{ include('components/delete.html.twig', {
+            entity: type,
+            id: record[type ~ '_id'],
+            version: record.version,
+            route: 'app_' ~ type ~ '_delete',
+        }, with_context: false) }}
+    {% endif %}
 {% endblock %}

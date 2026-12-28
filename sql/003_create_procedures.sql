@@ -15,4 +15,6 @@
 \ir procedures/delete_department.sql
 \ir procedures/delete_project.sql
 \ir procedures/delete_customer.sql
+\ir procedures/delete_product.sql
+\ir procedures/delete_warehouse.sql
 \echo Procedures created successfully

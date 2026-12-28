@@ -5,7 +5,7 @@ SET LOCAL search_path = public;
 DROP VIEW IF EXISTS vw_inventory, vw_warehouses, vw_products, vw_orders, vw_customers, vw_projects, vw_departments, vw_employees RESTRICT;
 
 \echo Dropping database procedures
-DROP PROCEDURE IF EXISTS assign_department, assign_department_manager, assign_project, save_customer, move_stock, create_order, delete_employee, delete_department, delete_project, delete_customer RESTRICT;
+DROP PROCEDURE IF EXISTS assign_department, assign_department_manager, assign_project, save_customer, move_stock, create_order, delete_employee, delete_department, delete_project, delete_customer, delete_product, delete_warehouse RESTRICT;
 
 \echo Dropping database tables
 DROP TABLE IF EXISTS inventory, warehouses, product_order, products, orders, customers, project_assignment, department_manager, department_assignment, dependants, projects, locations, employees, departments RESTRICT;
