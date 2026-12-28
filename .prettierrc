@@ -1,8 +1,7 @@
 {
     "plugins": [
         "@prettier/plugin-php",
-        "prettier-plugin-sql",
-        "@zackad/prettier-plugin-twig"
+        "prettier-plugin-sql"
     ],
     "tabWidth": 4,
     "useTabs": false,
