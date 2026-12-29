@@ -1,6 +1,8 @@
 \echo Running database tests - employee
--- If this script were executed independently, or did not clean up after itself, a BEGIN / ROLLBACK or SAVEPOINT could be used to prevent permanent changes to the database.
--- However, the PHP ScriptService executes each script within a single transaction, committing on success and rolling back on failure. As these tests remove their own test data, no additional transaction management is required.
+-- In line with other tests this uses a SAVEPOINT to save cleaning up after ourselves when the test is done.
+-- ROLLBACK at the end and it's like we were never here... spookyyyyy
+SAVEPOINT employee_tests;
+
 DO $$
 DECLARE
     v_employee_id UUID;
@@ -36,42 +38,42 @@ BEGIN
             RAISE NOTICE 'PASS - Invalid phone type rejected';
     END;
     -- Test 3: Reject deletion of an employee with dependants.
-    INSERT INTO dependants (employee_id, first_name, dob, relationship)
-        VALUES (v_employee_id, 'Marge', '1987-04-19', 'Wife');
+    BEGIN
+        INSERT INTO dependants (employee_id, first_name, dob, relationship)
+            VALUES (v_employee_id, 'Marge', '1987-04-19', 'Wife');
 
-        BEGIN
             CALL delete_employee (v_employee_id, v_version);
 
             RAISE EXCEPTION 'FAIL - Employee with dependants deleted' USING ERRCODE = 'P9001';
 
-        EXCEPTION
-            WHEN raise_exception THEN
-                IF SQLERRM <> 'Employee has registered dependants.' THEN
-                    RAISE;
-                    END IF;
+    EXCEPTION
+        WHEN raise_exception THEN
+            IF SQLERRM <> 'Employee has registered dependants.' THEN
+                RAISE;
+                END IF;
 
-                    RAISE NOTICE 'PASS - Dependant prevented employee deletion';
-        END;
-        -- Test 4: Delete an employee without associated records.
-        DELETE FROM dependants
-        WHERE employee_id = v_employee_id;
+                RAISE NOTICE 'PASS - Dependant prevented employee deletion';
+    END;
+    -- Test 4: Delete an employee without associated records.
+    CALL delete_employee (v_employee_id, v_version);
 
-            CALL delete_employee (v_employee_id, v_version);
-
-            IF EXISTS (
-                SELECT
-                    1
-                FROM
-                    employees
-                WHERE
-                    employee_id = v_employee_id) THEN
-            RAISE EXCEPTION 'FAIL - Employee was not deleted :(';
+    IF EXISTS (
+        SELECT
+            1
+        FROM
+            employees
+        WHERE
+            employee_id = v_employee_id) THEN
+    RAISE EXCEPTION 'FAIL - Employee was not deleted :(';
 END IF;
 
 RAISE NOTICE 'PASS - Employee deleted successfully';
-
 END;
 
 $$;
+
+ROLLBACK TO SAVEPOINT employee_tests;
+
+RELEASE SAVEPOINT employee_tests;
 
 \echo All employee tests completed successfully
