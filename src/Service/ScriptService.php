@@ -62,7 +62,7 @@ final class ScriptService
         ],
         'employee_tests' => [
             'name' => 'Run dataset tests',
-            'file' => '007_employee_tests.sql',
+            'file' => '007_run_tests.sql',
             'description' =>
                 'Run a series of tests relating to employees, departments, orders, and all manner of features.',
             'destructive' => false,
