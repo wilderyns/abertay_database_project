@@ -39,6 +39,15 @@ FROM
     customers) OR EXISTS (
 SELECT
 FROM
+    products) OR EXISTS (
+SELECT
+FROM
+    inventory) OR EXISTS (
+SELECT
+FROM
+    warehouses) OR EXISTS (
+SELECT
+FROM
     employees
 WHERE
     supervisor_id IS NOT NULL) THEN
@@ -56,4 +65,7 @@ $$;
 \ir demo/projects.sql
 \ir demo/project_assignments.sql
 \ir demo/customers.sql
+\ir demo/products.sql
+\ir demo/warehouses.sql
+\ir demo/inventory.sql
 \echo Demo data populated successfully
