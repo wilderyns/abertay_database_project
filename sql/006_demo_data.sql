@@ -48,6 +48,12 @@ FROM
     warehouses) OR EXISTS (
 SELECT
 FROM
+    orders) OR EXISTS (
+SELECT
+FROM
+    product_order) OR EXISTS (
+SELECT
+FROM
     employees
 WHERE
     supervisor_id IS NOT NULL) THEN
@@ -68,4 +74,5 @@ $$;
 \ir demo/products.sql
 \ir demo/warehouses.sql
 \ir demo/inventory.sql
+\ir demo/orders.sql
 \echo Demo data populated successfully
