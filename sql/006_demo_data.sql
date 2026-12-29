@@ -36,6 +36,9 @@ FROM
     project_assignment) OR EXISTS (
 SELECT
 FROM
+    customers) OR EXISTS (
+SELECT
+FROM
     employees
 WHERE
     supervisor_id IS NOT NULL) THEN
@@ -52,4 +55,5 @@ $$;
 \ir demo/locations.sql
 \ir demo/projects.sql
 \ir demo/project_assignments.sql
+\ir demo/customers.sql
 \echo Demo data populated successfully
