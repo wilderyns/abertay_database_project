@@ -55,15 +55,16 @@ final class ScriptService
             'destructive' => false,
         ],
         'test' => [
-            'name' => 'Test database',
+            'name' => 'Database health tests',
             'file' => 'helpers/test.sql',
             'description' => 'Check database connectivity and configuration.',
             'destructive' => false,
         ],
         'employee_tests' => [
-            'name' => 'Test Employee Queries',
+            'name' => 'Run dataset tests',
             'file' => '007_employee_tests.sql',
-            'description' => 'Run a series of tests relating to employee creation/modification/deletion.',
+            'description' =>
+                'Run a series of tests relating to employees, departments, orders, and all manner of features.',
             'destructive' => false,
         ],
     ];
